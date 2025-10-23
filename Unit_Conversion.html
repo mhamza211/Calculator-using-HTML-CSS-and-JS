@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Conversion</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.container{height:100vh;width:100%;background-color:rgb(222,225,227);display:flex;justify-content:center;align-items:center;}
+.calculator{background-color:rgb(87,86,86);padding:20px;border-radius:10px;position:relative;text-align:center;}
+.menu-btn{position:absolute;top:10px;right:15px;background-color:transparent;border:none;color:aqua;font-size:28px;cursor:pointer;}
+.dropdown{display:none;position:absolute;top:50px;right:15px;background-color:rgb(87,86,86);border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+.dropdown a{display:block;padding:10px 20px;color:white;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.1);}
+.dropdown a:hover{background-color:rgb(100,100,100);}
+h2{color:aqua;margin-bottom:20px;}
+label,select,input{color:white;margin:10px;font-size:18px;}
+input[type=number]{padding:5px;border-radius:5px;border:none;width:150px;text-align:center;}
+button{padding:10px 20px;background-color:aqua;border:none;border-radius:8px;color:black;font-weight:bold;cursor:pointer;margin-top:15px;}
+p{color:white;margin-top:15px;font-size:18px;}
+#from{color: black;}
+#to{color: black;}
+#value{color: black;}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="calculator">
+    <button class="menu-btn" onclick="toggleMenu()">&#8942;</button>
+    <div class="dropdown" id="menu">
+      <a href="simple.html">Simple Calculator</a>
+      <a href="Scientific_Mode.html">Scientific Mode</a>
+      <a href="Currency_Conversion.html">Currency Conversion</a>
+    </div>
+
+    <h2>Unit Converter</h2>
+    <label>Value:</label><input type="number" id="value" placeholder="Enter value"><br>
+    <label>From:</label>
+    <select id="from">
+      <option value="m">Meter</option>
+      <option value="km">Kilometer</option>
+      <option value="cm">Centimeter</option>
+      <option value="kg">Kilogram</option>
+      <option value="g">Gram</option>
+      <option value="C">Celsius</option>
+    </select>
+    <label>To:</label>
+    <select id="to">
+      <option value="km">Kilometer</option>
+      <option value="m">Meter</option>
+      <option value="cm">Centimeter</option>
+      <option value="g">Gram</option>
+      <option value="kg">Kilogram</option>
+      <option value="F">Fahrenheit</option>
+    </select><br>
+    <button onclick="convert()">Convert</button>
+    <p id="result"></p>
+  </div>
+</div>
+<script>
+function toggleMenu(){
+  const m=document.getElementById('menu');
+  m.style.display=(m.style.display==='block')?'none':'block';
+}
+window.onclick=function(e){if(!e.target.matches('.menu-btn')){document.getElementById('menu').style.display='none';}}
+
+function convert(){
+  let val=parseFloat(document.getElementById('value').value);
+  let from=document.getElementById('from').value;
+  let to=document.getElementById('to').value;
+  let res="Invalid Conversion";
+
+  if(from==="m"&&to==="km")res=val/1000+" km";
+  else if(from==="km"&&to==="m")res=val*1000+" m";
+  else if(from==="cm"&&to==="m")res=val/100+" m";
+  else if(from==="m"&&to==="cm")res=val*100+" cm";
+  else if(from==="kg"&&to==="g")res=val*1000+" g";
+  else if(from==="g"&&to==="kg")res=val/1000+" kg";
+  else if(from==="C"&&to==="F")res=(val*9/5+32).toFixed(2)+" °F";
+  else res="Invalid Conversion";
+
+  document.getElementById('result').innerText="Result: "+res;
+}
+</script>
+</body>
+</html>
